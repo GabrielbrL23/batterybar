@@ -1,0 +1,22 @@
+# Gerados ao compilar: dá para refazer a partir do código
+build/
+dist/
+*.spec
+__pycache__/
+*.pyc
+
+# Dados pessoais do app: configurações, histórico da bateria e registros
+config.json
+historico.csv
+*.log
+*.log.1
+*.tmp
+atalho-erro.txt
+
+# Cópias antigas: o Git já guarda as versões
+*.bak
+
+# Chave que assina as atualizações: nunca guardar aqui
+*.key
+*.pem
+.env
