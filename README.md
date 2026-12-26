@@ -81,12 +81,15 @@ Requer Python 3.12+:
 
 ```powershell
 winget install -e --id Python.Python.3.12
-py -m pip install hidapi pystray pillow
+py -m pip install -r requirements.txt
 py app_bateria.py
 ```
 
-Para compilar o executável portátil: `py compilar.py`
-(gera `dist/BatteryBar.exe`).
+Para rodar os testes: `py testes\rodar.py`. Eles não usam a internet
+nem os aparelhos.
+
+Para compilar o executável portátil: `py compilar.py`. Ele roda os
+testes antes e gera `build/dist/BatteryBar.exe`.
 </details>
 
 ## Atualização automática e segurança
@@ -108,15 +111,16 @@ com as seguintes proteções:
 
 ## Como funciona por dentro
 
-Um único arquivo Python (`app_bateria.py`): `hidapi` para falar com os
-receptores, `pystray` + Pillow para os ícones da bandeja e `tkinter`
-para o painel. As logos das marcas e a logo do programa vão embutidas
-no próprio arquivo, para a atualização continuar sendo um arquivo só.
+O `app_bateria.py` cuida dos ícones (`pystray` + Pillow), do painel
+(`tkinter`), dos avisos e do histórico. Cada modelo de aparelho é um
+arquivo da pasta `aparelhos`, que lê a bateria com `hidapi`. Para
+adicionar um modelo, veja [aparelhos/LEIA-ME.md](aparelhos/LEIA-ME.md).
 
 Para publicar uma nova versão: ajuste `VERSAO` no app, rode
 `py gerar_versao.py https://raw.githubusercontent.com/GabrielbrL23/batterybar/main`
-(assina o manifesto com a chave privada local) e suba
-`app_bateria.py` + `versao.json`.
+(junta tudo em `app_bateria_unico.py`, o arquivo que a atualização da
+versão `.py` baixa, e assina o manifesto com a chave privada local) e
+suba o código, o `app_bateria_unico.py` e o `versao.json`.
 
 ## Licença
 
