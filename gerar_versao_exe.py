@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Gera o versao-exe.json assinado, que o BatteryBar.exe consulta.
 
-Uso (na pasta do projeto, com dist/BatteryBar.exe compilado):
+Uso (na pasta do projeto, com build/dist/BatteryBar.exe compilado):
     py gerar_versao_exe.py
 
 A URL aponta para o anexo da release v<VERSAO> no GitHub. Assina o
@@ -21,9 +21,9 @@ PASTA = os.path.dirname(os.path.abspath(__file__))
 def main():
     codigo_app = open(os.path.join(PASTA, "app_bateria.py"), "rb").read()
     versao = re.search(rb'VERSAO\s*=\s*"([^"]+)"', codigo_app).group(1).decode()
-    exe = os.path.join(PASTA, "dist", "BatteryBar.exe")
+    exe = os.path.join(PASTA, "build", "dist", "BatteryBar.exe")
     if not os.path.exists(exe):
-        print("dist/BatteryBar.exe nao encontrado; compile antes (py compilar.py)")
+        print("build/dist/BatteryBar.exe nao encontrado; compile antes (py compilar.py)")
         sys.exit(1)
     dados = open(exe, "rb").read()
     manifesto = {
