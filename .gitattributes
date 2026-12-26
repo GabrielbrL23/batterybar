@@ -1,0 +1,6 @@
+# Guarda e devolve cada arquivo byte a byte, sem converter quebras de linha:
+# a assinatura das atualizações confere o SHA-256 exato do arquivo.
+* -text
+
+
+
